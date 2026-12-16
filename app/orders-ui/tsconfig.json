@@ -1,18 +1,15 @@
 {
-  "compilerOptions": {
-    "target": "es2023",
-    "module": "es2022",
-    "moduleResolution": "node",
-    "skipLibCheck": true,
-    "allowJs": true,
+   "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "rootDir": ".",
+    "outDir": "dist",
     "strict": true,
-    "strictPropertyInitialization": false,
-    "rootDir": "webapp",
-    "baseUrl": "./",
-    "types": ["@sapui5/types"],
-    "paths": {
-      "acme/procure/orders/*": ["webapp/*"]
-    }
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
   },
-  "include": ["webapp/**/*"]
+  "include": ["src/**/*.ts", "tests/**/*.ts"],
+  "exclude": ["node_modules", "dist", "coverage"]
 }
