@@ -1,0 +1,18 @@
+{
+    "waveId": "cap-ui5-ts-wave-2026",
+    "currentStep": 5,
+    "completedModules": [
+        "app/orders-ui/webapp/Component.ts",
+        "app/orders-ui/webapp/controller/BaseController.ts",
+        "srv/order-service.ts",
+        "test/setup.ts"
+    ],
+    "pendingModules": [
+        "app/orders-ui/webapp/controller/SupplierList.controller.ts",
+        "app/orders-ui/webapp/controller/ApprovalHistory.controller.ts"
+    ],
+    "decisions": [
+        "2026-12-16 (sha d1b53a4): Replaced srv/handlers/legacy-order-helper.ts with srv/lib/approval-validator.ts.",
+        "2026-12-16 (sha b789f0f): Standardized AppComponent cast in BaseController.getOwnerComponent()."
+    ]
+}

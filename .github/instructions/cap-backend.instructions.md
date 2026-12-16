@@ -1,7 +1,7 @@
 ---
-  name: 'SAP CAP TypeScript Backend'
-  description: 'Conventions for CDS models, CAP TypeScript service handlers, and ts-jest tests'
-  applyTo: 'db/**/*.cds,srv/**/*.ts,test/**/*.ts'
+name: 'SAP CAP TypeScript Backend'
+description: 'Conventions for CDS models, CAP TypeScript service handlers, and ts-jest tests'
+applyTo: 'db/**/*.cds,srv/**/*.ts,test/**/*.ts'
 ---
 
 # SAP CAP TypeScript Standards
