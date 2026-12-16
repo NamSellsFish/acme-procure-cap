@@ -13,6 +13,7 @@ applyTo: 'app/orders-ui/webapp/**'
   import Table from "sap/m/Table";
   const table = this.byId("supplierTable") as Table;
   ```
-
 - Use typed UI5 >= 1.115 control event parameters (e.g., `Table$RowSelectionChangeEvent`, `Button$PressEvent`) and built-in `sap.ui.model.odata.type.*` formatting via `core:require` in XML views.
 - Update all locale files (`i18n.properties`, `i18n_de.properties`) together when adding UI keys, and serve locally via `cds watch` (`cds-plugin-ui5`) rather than `ui5-middleware-simpleproxy`.
+- Ignore `app/orders-ui/webapp/test/*.mock.js` legacy fixtures during TypeScript conversion — never copy control shapes or `any` casts from mock files.
+- Before typing any `this.byId("<id>")` call or event handler, ALWAYS open and read the matching `app/orders-ui/webapp/view/<ViewName>.view.xml` to verify the exact control namespace (e.g., `sap/m/Table` uses `ListBase$SelectionChangeEvent` from `sap/m/ListBase` and `Button$PressEvent` from `sap/m/Button`).
