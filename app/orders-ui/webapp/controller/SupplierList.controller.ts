@@ -54,7 +54,7 @@ export default class SupplierList extends BaseController {
   /**
    * Navigates to the ApprovalHistory view.
    */
-  public onNavigateApprovals(): void {
+  public onNavigateApprovals(_event: Button$PressEvent): void {
     this.getRouter().navTo("RouteApprovalHistory");
   }
 }
