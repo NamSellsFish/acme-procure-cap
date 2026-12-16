@@ -1,14 +1,14 @@
 {
     "waveId": "cap-ui5-ts-wave-2026",
-    "currentStep": 5,
+    "currentStep": 6,
     "completedModules": [
         "app/orders-ui/webapp/Component.ts",
         "app/orders-ui/webapp/controller/BaseController.ts",
         "srv/order-service.ts",
-        "test/setup.ts"
+        "test/setup.ts",
+        "app/orders-ui/webapp/controller/SupplierList.controller.ts"
     ],
     "pendingModules": [
-        "app/orders-ui/webapp/controller/SupplierList.controller.ts",
         "app/orders-ui/webapp/controller/ApprovalHistory.controller.ts"
     ],
     "decisions": [

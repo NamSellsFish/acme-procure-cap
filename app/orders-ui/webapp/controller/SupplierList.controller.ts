@@ -1,4 +1,6 @@
 import MessageToast from "sap/m/MessageToast";
+import type { Button$PressEvent } from "sap/m/Button";
+import type { ListBase$SelectionChangeEvent } from "sap/m/ListBase";
 import BaseController from "./BaseController";
 
 /**
@@ -17,14 +19,13 @@ export default class SupplierList extends BaseController {
 
   /**
    * Handles row selection changes in the supplier table.
-   * TODO(ts-wave): Replace untyped event parameter with Table$SelectionChangeEvent.
+   * Uses ListBase$SelectionChangeEvent, inherited by sap.m.Table.
    *
    * @param event UI5 selectionChange event payload
    */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  public onSupplierSelectionChange(event: any): void {
+  public onSupplierSelectionChange(event: ListBase$SelectionChangeEvent): void {
     // Capture selected row context for downstream inspection
-    const selectedItem = event?.getParameter?.("listItem");
+    const selectedItem = event.getParameter("listItem");
     if (selectedItem) {
       const supplierName = selectedItem.getBindingContext()?.getProperty("name");
       if (supplierName) {
@@ -39,8 +40,7 @@ export default class SupplierList extends BaseController {
    *
    * @param _event Button press event
    */
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  public onInspectSupplier(_event: any): void {
+  public onInspectSupplier(_event: Button$PressEvent): void {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const table = this.byId("supplierTable") as any;
     const selectedItem = table?.getSelectedItem?.();
