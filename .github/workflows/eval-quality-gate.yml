@@ -1,0 +1,80 @@
+name: Agent Evaluation & Quality Gate
+
+on:
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  quantitative-eval:
+    name: Quantitative Modernization Gate
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      CDS_TYPESCRIPT: "true"
+      NODE_ENV: "test"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate cds-typer models and run TypeScript check
+        run: |
+          mkdir -p results
+          npx cds-typer "*" --outputDirectory @cds-models
+          npm run ts-typecheck
+
+      - name: Run UI5 linter static analysis
+        working-directory: app/orders-ui
+        run: npx ui5lint --format json > ../../results/ui5lint-report.json
+
+      - name: Intent assertion — verify zero legacy UI5 patterns or 'any' shortcuts in completed modules
+        run: |
+          node - <<'EOF'
+          const fs = require("node:fs");
+          const state = JSON.parse(fs.readFileSync("docs/migrations/ts-modernization-state.json", "utf8"));
+          const banned = [/sap\.ui\.define\s*\(/, /Controller\.extend\s*\(/, /:\s*any\b/, /\bas\s+any\b/];
+          for (const file of state.completedModules) {
+            const content = fs.readFileSync(file, "utf8");
+            for (const pattern of banned) {
+              if (pattern.test(content)) {
+                console.error(`Evaluation failure in ${file}: matched banned legacy/untyped pattern ${pattern}`);
+                process.exit(1);
+              }
+            }
+          }
+          console.log(`Verified ${state.completedModules.length} completed modules against TypeScript modernization intent.`);
+          EOF
+
+      - name: Run ts-jest coverage suite
+        run: npx jest --ci --coverage --coverageDirectory=coverage
+
+      - name: Upload evaluation trace, ui5lint report, and coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report-${{ github.run_id }}-${{ github.sha }}
+          path: |
+            results/
+            coverage/
+
+  security-eval:
+    name: Quantitative Security Scan (SARIF)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+      - uses: github/codeql-action/analyze@v3
