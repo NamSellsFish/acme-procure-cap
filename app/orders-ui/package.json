@@ -1,0 +1,17 @@
+{
+  "name": "acme-procure-orders-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SAPUI5 TypeScript application for ACME procurement orders",
+  "scripts": {
+    "ts-typecheck": "tsc --noEmit",
+    "lint": "ui5lint",
+    "build": "ui5 build --clean-dest"
+  },
+  "devDependencies": {
+    "@sapui5/types": "^1.136.0",
+    "@ui5/cli": "^4.0.0",
+    "@ui5/linter": "^1.12.0",
+    "ui5-tooling-transpile": "^3.7.0"
+  }
+}

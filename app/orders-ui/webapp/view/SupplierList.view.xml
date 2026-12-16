@@ -1,0 +1,63 @@
+<mvc:View
+  controllerName="acme.procure.orders.controller.SupplierList"
+  xmlns="sap.m"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:core="sap.ui.core"
+>
+  <Page id="supplierListPage" title="{i18n>supplierListTitle}">
+    <headerContent>
+      <Button
+        id="navApprovalsBtn"
+        text="{i18n>viewApprovals}"
+        press=".onNavigateApprovals"
+      />
+    </headerContent>
+    <content>
+      <Toolbar id="supplierToolbar">
+        <Title id="supplierTableTitle" text="{i18n>supplierListTitle}" />
+        <ToolbarSpacer id="supplierToolbarSpacer" />
+        <Button
+          id="inspectSupplierBtn"
+          text="{i18n>inspectSupplier}"
+          type="Emphasized"
+          press=".onInspectSupplier"
+        />
+      </Toolbar>
+      <Table
+        id="supplierTable"
+        mode="SingleSelectLeft"
+        selectionChange=".onSupplierSelectionChange"
+        items="{/Suppliers}"
+      >
+        <columns>
+          <Column id="colSupplierName">
+            <Text id="lblSupplierName" text="{i18n>supplierName}" />
+          </Column>
+          <Column id="colSupplierCountry">
+            <Text id="lblSupplierCountry" text="{i18n>supplierCountry}" />
+          </Column>
+          <Column id="colSupplierRating" hAlign="End">
+            <Text id="lblSupplierRating" text="{i18n>supplierRating}" />
+          </Column>
+          <Column id="colSupplierStatus">
+            <Text id="lblSupplierStatus" text="{i18n>supplierStatus}" />
+          </Column>
+        </columns>
+        <items>
+          <ColumnListItem id="supplierListItem">
+            <cells>
+              <ObjectIdentifier id="cellSupplierName" title="{name}" />
+              <Text id="cellSupplierCountry" text="{country}" />
+              <Text
+                id="cellSupplierRating"
+                core:require="{ DecimalType: 'sap/ui/model/odata/type/Decimal' }"
+                text="{path: 'rating', type: 'DecimalType'}"
+              />
+              <ObjectStatus id="cellSupplierStatus" text="{status}" />
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+  </Page>
+</mvc:View>

@@ -1,0 +1,5 @@
+{
+  "chat.includeApplyingInstructions": true,
+  "cds.typeGenerator.enabled": true,
+  "typescript.tsdk": "node_modules/typescript/lib"
+}

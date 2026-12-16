@@ -1,0 +1,9 @@
+node_modules/
+@cds-models/
+coverage/
+results/
+dist/
+gen/
+*.sqlite
+*.db
+.env

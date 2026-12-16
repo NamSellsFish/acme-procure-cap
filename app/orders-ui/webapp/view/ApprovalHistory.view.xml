@@ -1,0 +1,46 @@
+<mvc:View
+  controllerName="acme.procure.orders.controller.ApprovalHistory"
+  xmlns="sap.m"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:core="sap.ui.core"
+>
+  <Page
+    id="approvalHistoryPage"
+    title="{i18n>approvalHistoryTitle}"
+    showNavButton="true"
+    navButtonPress=".onNavBack"
+  >
+    <content>
+      <Table id="approvalHistoryTable" items="{/ApprovalHistory}">
+        <columns>
+          <Column id="colApprover">
+            <Text id="lblApprover" text="{i18n>approvalApprover}" />
+          </Column>
+          <Column id="colDecision">
+            <Text id="lblDecision" text="{i18n>approvalDecision}" />
+          </Column>
+          <Column id="colComment">
+            <Text id="lblComment" text="{i18n>approvalComment}" />
+          </Column>
+          <Column id="colDecidedAt">
+            <Text id="lblDecidedAt" text="{i18n>approvalDate}" />
+          </Column>
+        </columns>
+        <items>
+          <ColumnListItem id="approvalHistoryItem">
+            <cells>
+              <Text id="cellApprover" text="{approver}" />
+              <ObjectStatus id="cellDecision" text="{decision}" />
+              <Text id="cellComment" text="{comment}" />
+              <Text
+                id="cellDecidedAt"
+                core:require="{ DateTimeOffset: 'sap/ui/model/odata/type/DateTimeOffset' }"
+                text="{path: 'decidedAt', type: 'DateTimeOffset'}"
+              />
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+  </Page>
+</mvc:View>

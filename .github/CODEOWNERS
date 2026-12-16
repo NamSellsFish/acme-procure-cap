@@ -1,0 +1,12 @@
+# Code owners for acme-procure-cap
+# Mapped to real GitHub users from exercises/README.md:
+# - @acme/core-devs -> @NamSellsFish
+# - @acme/platform  -> @mnvn1ngan-hub
+# - @acme/secops    -> @hanksenberg0192123-hub
+
+*                           @NamSellsFish
+/db/                        @NamSellsFish @mnvn1ngan-hub
+/srv/                       @NamSellsFish
+/app/orders-ui/             @NamSellsFish
+/.github/                   @mnvn1ngan-hub @hanksenberg0192123-hub
+/docs/migrations/           @NamSellsFish @mnvn1ngan-hub

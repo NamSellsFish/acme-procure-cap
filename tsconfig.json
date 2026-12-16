@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "types": ["node", "jest", "@cap-js/cds-types"],
+    "rootDirs": ["./srv", "./test", "./@cds-models"],
+    "baseUrl": ".",
+    "paths": {
+      "#cds-models/*": ["./@cds-models/*"]
+    }
+  },
+  "include": ["srv/**/*.ts", "test/**/*.ts", "@cds-models/**/*.ts"],
+  "exclude": ["node_modules", "app"]
+}

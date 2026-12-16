@@ -1,0 +1,103 @@
+{
+  "_version": "2.0.0",
+  "sap.app": {
+    "id": "acme.procure.orders",
+    "type": "application",
+    "i18n": {
+      "bundleUrl": "i18n/i18n.properties",
+      "supportedLocales": ["", "de"],
+      "fallbackLocale": ""
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/order/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.136.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "acme.procure.orders.i18n.i18n",
+          "supportedLocales": ["", "de"],
+          "fallbackLocale": ""
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "acme.procure.orders.view.App",
+      "type": "XML",
+      "id": "app"
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "acme.procure.orders.view",
+        "controlId": "appControl",
+        "controlAggregation": "pages"
+      },
+      "routes": [
+        {
+          "name": "RouteSupplierList",
+          "pattern": "",
+          "target": ["TargetSupplierList"]
+        },
+        {
+          "name": "RouteApprovalHistory",
+          "pattern": "approvals",
+          "target": ["TargetApprovalHistory"]
+        }
+      ],
+      "targets": {
+        "TargetSupplierList": {
+          "id": "SupplierList",
+          "name": "SupplierList"
+        },
+        "TargetApprovalHistory": {
+          "id": "ApprovalHistory",
+          "name": "ApprovalHistory"
+        }
+      }
+    }
+  }
+}
