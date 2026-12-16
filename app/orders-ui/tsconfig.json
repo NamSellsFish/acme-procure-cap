@@ -7,9 +7,10 @@
     "outDir": "dist",
     "strict": true,
     "esModuleInterop": true,
+    "types": ["@sapui5/types"],
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts"],
+  "include": ["webapp/**/*.ts"],
   "exclude": ["node_modules", "dist", "coverage"]
 }

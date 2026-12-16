@@ -1,4 +1,5 @@
 import MessageToast from "sap/m/MessageToast";
+import Table from "sap/m/Table";
 import type { Button$PressEvent } from "sap/m/Button";
 import type { ListBase$SelectionChangeEvent } from "sap/m/ListBase";
 import BaseController from "./BaseController";
@@ -36,14 +37,12 @@ export default class SupplierList extends BaseController {
 
   /**
    * Inspects the currently selected supplier in the supplier table.
-   * TODO(ts-wave): Replace `as any` control cast with `import Table from "sap/m/Table"`.
    *
    * @param _event Button press event
    */
   public onInspectSupplier(_event: Button$PressEvent): void {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const table = this.byId("supplierTable") as any;
-    const selectedItem = table?.getSelectedItem?.();
+    const table = this.byId("supplierTable") as Table;
+    const selectedItem = table.getSelectedItem();
     if (!selectedItem) {
       MessageToast.show("Select a supplier row first.");
       return;
