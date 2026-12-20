@@ -1,0 +1,22 @@
+{
+  "name": "acme-procure-cap (SAP CAP + SAPUI5 + GH-600)",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-20-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "SAPSE.vscode-cds"
+      ],
+      "settings": {
+        "chat.includeApplyingInstructions": true,
+        "cds.typeGenerator.enabled": true,
+        "typescript.tsdk": "node_modules/typescript/lib"
+      }
+    }
+  },
+  "postCreateCommand": "npm ci && npm run cds-typer"
+}
