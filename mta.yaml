@@ -1,0 +1,44 @@
+_schema-version: "3.3.0"
+ID: acme-procure-cap
+version: 1.0.0
+description: "ACME Procurement Portal (SAP CAP TypeScript + SAPUI5 TypeScript)"
+parameters:
+  enable-parallel-deployments: true
+
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npm run cds-typer
+        - npx cds build --production
+
+modules:
+  - name: acme-procure-cap-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: acme-procure-cap-auth
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+
+  - name: acme-procure-orders-ui
+    type: html5
+    path: app/orders-ui
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm run build
+
+resources:
+  - name: acme-procure-cap-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json

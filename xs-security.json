@@ -1,0 +1,32 @@
+{
+  "xsappname": "acme-procure-cap",
+  "tenant-mode": "dedicated",
+  "description": "XSUAA security configuration for ACME Procurement Portal (SAP CAP + SAPUI5)",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.ProcurementViewer",
+      "description": "Read-only access to suppliers, purchase orders, and supplier risk summaries"
+    },
+    {
+      "name": "$XSAPPNAME.ProcurementApprover",
+      "description": "Approve purchase orders within configured auto-approval ceiling"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "ProcurementViewer",
+      "description": "View procurement orders and supplier risk data",
+      "scope-references": [
+        "$XSAPPNAME.ProcurementViewer"
+      ]
+    },
+    {
+      "name": "ProcurementApprover",
+      "description": "View and approve procurement orders",
+      "scope-references": [
+        "$XSAPPNAME.ProcurementViewer",
+        "$XSAPPNAME.ProcurementApprover"
+      ]
+    }
+  ]
+}

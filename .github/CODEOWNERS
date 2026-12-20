@@ -8,5 +8,7 @@
 /db/                        @NamSellsFish @mnvn1ngan-hub
 /srv/                       @NamSellsFish
 /app/orders-ui/             @NamSellsFish
+/mta.yaml                   @mnvn1ngan-hub @hanksenberg0192123-hub
+/xs-security.json           @hanksenberg0192123-hub
 /.github/                   @mnvn1ngan-hub @hanksenberg0192123-hub
 /docs/migrations/           @NamSellsFish @mnvn1ngan-hub
