@@ -7,3 +7,5 @@ gen/
 *.sqlite
 *.db
 .env
+artifacts/task-locks.json
+.worktrees/

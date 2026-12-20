@@ -9,6 +9,8 @@ export default [
       "results/**",
       "dist/**",
       "gen/**",
+      "artifacts/**",
+      "scripts/**",
       "app/orders-ui/webapp/test/**"
     ]
   },

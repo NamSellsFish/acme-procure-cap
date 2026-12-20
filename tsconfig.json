@@ -15,6 +15,6 @@
       "#cds-models/*": ["./@cds-models/*"]
     }
   },
-  "include": ["srv/**/*.ts", "test/**/*.ts", "@cds-models/**/*.ts"],
+  "include": ["srv/**/*.ts", "test/**/*.ts", "scripts/**/*.ts", "@cds-models/**/*.ts"],
   "exclude": ["node_modules", "app"]
 }
