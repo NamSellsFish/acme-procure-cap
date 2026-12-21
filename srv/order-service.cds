@@ -1,3 +1,5 @@
+using { acme.procure as db } from '../db/schema';
+
 type SupplierRiskSummary {
   score      : Integer;
   riskBand   : String(10);

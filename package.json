@@ -46,6 +46,17 @@
   },
   "cds": {
     "requires": {
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "alice": {
+            "roles": [
+              "ProcurementViewer",
+              "ProcurementApprover"
+            ]
+          }
+        }
+      },
       "db": {
         "kind": "sqlite",
         "credentials": {

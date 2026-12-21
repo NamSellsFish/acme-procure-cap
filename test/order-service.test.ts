@@ -4,7 +4,9 @@ const test = cds.test(__dirname + "/..");
 
 describe("OrderService", () => {
   it("lists seeded suppliers via OData V4", async () => {
-    const response = await test.GET("/odata/v4/order/Suppliers");
+    const response = await test.GET("/odata/v4/order/Suppliers", {
+      auth: { username: "alice", password: "" }
+    });
     expect(response.status).toBe(200);
     expect(response.data.value).toHaveLength(3);
   });
