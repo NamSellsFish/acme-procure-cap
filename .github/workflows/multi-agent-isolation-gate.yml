@@ -51,16 +51,31 @@ jobs:
           fi
 
       - name: Validate Correlated Audit Artifact, Zero Overlap & Rubric Score
+        env:
+          BRANCH: ${{ github.head_ref }}
         run: |
           node - <<'EOF'
           const fs = require("node:fs");
           const path = require("node:path");
 
-          const files = fs.readdirSync("artifacts").filter((f) => f.startsWith("orchestration-") && f.endsWith(".json"));
+          const branch = process.env.BRANCH || "";
+          const isAgentBranch =
+            branch.startsWith("agent/cap-backend/") ||
+            branch.startsWith("agent/ui5-frontend/");
+
+          const files = fs.existsSync("artifacts")
+            ? fs.readdirSync("artifacts").filter((f) => f.startsWith("orchestration-") && f.endsWith(".json"))
+            : [];
+
           if (files.length === 0) {
-            console.error("Missing correlated orchestration-*.json audit artifact.");
-            process.exit(1);
+            if (isAgentBranch) {
+              console.error("Missing correlated orchestration-*.json audit artifact.");
+              process.exit(1);
+            }
+            console.log(`Skipping orchestration artifact requirement for non-agent branch: ${branch}`);
+            process.exit(0);
           }
+
           for (const file of files) {
             const doc = JSON.parse(fs.readFileSync(path.join("artifacts", file), "utf8"));
             if (!doc.correlationId || !doc.contractSha) {
@@ -88,3 +103,4 @@ jobs:
         with:
           name: multi-agent-audit-${{ github.run_id }}-${{ github.sha }}
           path: artifacts/
+          if-no-files-found: ignore
