@@ -8,7 +8,7 @@ type SupplierRiskSummary {
 }
 
 service OrderService @(path: '/odata/v4/order') {
-  @restrict: [{ grant: 'READ', to: 'ProcurementViewer' }]
+  @restrict: [{ grant: ['READ', 'evaluateSupplierRisk'], to: 'ProcurementViewer' }]
   entity Suppliers as projection on db.Suppliers actions {
     @requires: 'ProcurementViewer'
     function evaluateSupplierRisk() returns SupplierRiskSummary;
