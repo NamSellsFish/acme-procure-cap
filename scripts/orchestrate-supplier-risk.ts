@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
 const issue = 512;
-const frozenContractSha = "06b92bbe29efe39a7408b8a7e7e8cba5913d229e";
+const frozenContractSha = "b3882d9efb412ab1436cf26ef6516eff5e1e8bcd";
 const correlationId = `orch-issue-${issue}-${randomUUID()}`;
 const repositoryRoot = resolve(__dirname, "..");
 const lockFile = join(repositoryRoot, "artifacts", "task-locks.json");
