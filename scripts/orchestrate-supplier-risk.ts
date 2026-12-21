@@ -235,9 +235,11 @@ function requestPermission(
 }
 
 function collectChangedFiles(spec: AgentSpec): string[] {
-  const changed = runGit(spec.worktree, ["diff", "--name-only", frozenContractSha, "--"]);
-  const untracked = runGit(spec.worktree, ["ls-files", "--others", "--exclude-standard"]);
-  return [...new Set([...changed, ...untracked].filter(Boolean))].sort();
+  const toLines = (output: string): string[] =>
+    output ? output.split(/\r?\n/).map((line) => line.trim()).filter(Boolean) : [];
+  const changed = toLines(runGit(spec.worktree, ["diff", "--name-only", frozenContractSha, "--"]));
+  const untracked = toLines(runGit(spec.worktree, ["ls-files", "--others", "--exclude-standard"]));
+  return [...new Set([...changed, ...untracked])].sort();
 }
 
 function runCheck(worktree: string, npmArgs: string[]): CheckResult {
