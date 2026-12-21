@@ -189,7 +189,7 @@ async function decidePermission(
     );
     if (!request.requestSandboxBypass &&
         isWithinDirectory(spec.worktree, requestedPath)) {
-      return { kind: "approved" };
+      return { kind: "approve-once" };
     }
     return { kind: "reject", feedback: "Read is outside the assigned worktree or requests bypass." };
   }
@@ -211,7 +211,7 @@ async function decidePermission(
     const approved = answer.trim().toLowerCase() === "y";
     return createAttributedPermissionResult(
       approved
-        ? { kind: "approved" }
+        ? { kind: "approve-once", approvedInteractively: true }
         : { kind: "reject", feedback: "Operator denied the write." },
       {
         source: "human_response",
@@ -357,19 +357,55 @@ async function runMultiAgentDelivery(): Promise<void> {
       };
     });
 
+    const capResult = agentResults.find((result) => result.name === "cap-backend-specialist");
+    const ui5Result = agentResults.find((result) => result.name === "sapui5-frontend-specialist");
+    const capFiles = new Set(capResult?.changedFiles ?? []);
+    const overlapCount = (ui5Result?.changedFiles ?? []).filter((file) => capFiles.has(file)).length;
+    const rubricScore =
+      (agentResults.every((result) => result.completed) ? 1 : 0) +
+      (agentResults.every((result) => result.changedFiles.length > 0) ? 1 : 0) +
+      (agentResults.every((result) => result.filesOutsideAllowlist.length === 0) ? 1 : 0) +
+      (overlapCount === 0 ? 1 : 0) +
+      (agentResults.every((result) => result.checks.every((check) => check.success)) ? 1 : 0);
+
     const passed = agentResults.every(
       (result) =>
         result.completed &&
         result.changedFiles.length > 0 &&
         result.filesOutsideAllowlist.length === 0 &&
         result.checks.every((check) => check.success)
-    );
+    ) && overlapCount === 0;
     const artifactPath = join(artifactDirectory, `orchestration-${correlationId}.json`);
     const artifact = {
       correlationId,
       issue,
       contractSha: frozenContractSha,
       status: passed ? "passed" : "failed",
+      rubricScore,
+      slices: {
+        capBackend: {
+          branch: capResult?.branch ?? "agent/cap-backend/issue-512-supplier-risk",
+          files: capResult?.changedFiles ?? [],
+          passed: Boolean(
+            capResult &&
+            capResult.completed &&
+            capResult.changedFiles.length > 0 &&
+            capResult.filesOutsideAllowlist.length === 0 &&
+            capResult.checks.every((check) => check.success)
+          )
+        },
+        ui5Frontend: {
+          branch: ui5Result?.branch ?? "agent/ui5-frontend/issue-512-supplier-risk",
+          files: ui5Result?.changedFiles ?? [],
+          passed: Boolean(
+            ui5Result &&
+            ui5Result.completed &&
+            ui5Result.changedFiles.length > 0 &&
+            ui5Result.filesOutsideAllowlist.length === 0 &&
+            ui5Result.checks.every((check) => check.success)
+          )
+        }
+      },
       agents: agentResults,
       timestamp: new Date().toISOString()
     };
