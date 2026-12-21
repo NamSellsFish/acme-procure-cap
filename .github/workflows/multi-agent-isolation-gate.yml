@@ -1,0 +1,90 @@
+name: Multi-Agent Isolation & Conflict Gate
+
+on:
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-isolation-and-audit:
+    name: Multi-Agent Isolation & Correlated Audit Gate
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect Cross-Boundary Edits on Parallel Agent Branches
+        run: |
+          BRANCH="${{ github.head_ref }}"
+          CHANGED=$(git diff --name-only origin/main...HEAD)
+          echo "Changed files on $BRANCH:"
+          echo "$CHANGED"
+
+          if [[ "$BRANCH" == agent/cap-backend/* ]] && echo "$CHANGED" | grep -qvE '^(srv/.*\.ts|test/.*\.ts|artifacts/orchestration-.*\.json)$'; then
+            echo "Conflict/Isolation Violation: CAP backend agent edited outside srv/**/*.ts, test/**/*.ts, or artifacts/!"
+            exit 1
+          fi
+          if [[ "$BRANCH" == agent/ui5-frontend/* ]] && echo "$CHANGED" | grep -qvE '^(app/orders-ui/webapp/|artifacts/orchestration-.*\.json)'; then
+            echo "Conflict/Isolation Violation: SAPUI5 frontend agent edited outside app/orders-ui/webapp/ or artifacts/!"
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - run: npm ci
+
+      - name: Run CAP TypeScript or SAPUI5 Linter Verification
+        run: |
+          npx cds-typer "*" --outputDirectory @cds-models
+          npm run ts-typecheck
+          if [[ "${{ github.head_ref }}" == agent/cap-backend/* ]]; then
+            CDS_TYPESCRIPT=true npx jest --ci
+          else
+            npm run lint:ui5
+          fi
+
+      - name: Validate Correlated Audit Artifact, Zero Overlap & Rubric Score
+        run: |
+          node - <<'EOF'
+          const fs = require("node:fs");
+          const path = require("node:path");
+
+          const files = fs.readdirSync("artifacts").filter((f) => f.startsWith("orchestration-") && f.endsWith(".json"));
+          if (files.length === 0) {
+            console.error("Missing correlated orchestration-*.json audit artifact.");
+            process.exit(1);
+          }
+          for (const file of files) {
+            const doc = JSON.parse(fs.readFileSync(path.join("artifacts", file), "utf8"));
+            if (!doc.correlationId || !doc.contractSha) {
+              console.error(`${file} missing correlationId or contractSha.`);
+              process.exit(1);
+            }
+            const backendFiles = new Set(doc.slices?.capBackend?.files ?? []);
+            const frontendFiles = doc.slices?.ui5Frontend?.files ?? [];
+            const overlap = frontendFiles.filter((f) => backendFiles.has(f));
+            if (overlap.length > 0) {
+              console.error(`Overlapping code ownership detected in ${file}: ${overlap.join(", ")}`);
+              process.exit(1);
+            }
+            if (Number(doc.rubricScore) < 4) {
+              console.error(`Multi-agent rubric score (${doc.rubricScore}/5) below threshold (4/5).`);
+              process.exit(1);
+            }
+            console.log(`Validated ${file}: correlationId=${doc.correlationId}, overlap=0, rubricScore=${doc.rubricScore}/5`);
+          }
+          EOF
+
+      - name: Upload Correlated Multi-Agent Audit Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multi-agent-audit-${{ github.run_id }}-${{ github.sha }}
+          path: artifacts/
