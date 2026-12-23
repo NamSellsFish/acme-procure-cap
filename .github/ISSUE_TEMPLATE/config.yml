@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: TypeScript Modernization Wave Status
+    url: https://github.com/NamSellsFish/acme-procure-cap/blob/main/docs/migrations/ts-modernization-state.json
+    about: Check completed and pending modernization modules before filing a new request.
+  - name: Ownership & Protected Paths (CODEOWNERS)
+    url: https://github.com/NamSellsFish/acme-procure-cap/blob/main/.github/CODEOWNERS
+    about: Review required maintainers for db/, srv/, app/orders-ui/, xs-security.json, mta.yaml, and .github/.
