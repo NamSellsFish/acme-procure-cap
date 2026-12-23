@@ -1,0 +1,87 @@
+name: Bug Report
+description: Report a defect in the SAP CAP backend, SAPUI5 frontend, tests, or agentic CI workflows.
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug in `acme-procure-cap`.
+        **Security reminder:** Never paste SAP BTP credentials, destination secrets, PATs, or tokens into an issue.
+
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Affected Layer
+      description: Which layer of the monorepo is affected?
+      options:
+        - CAP Backend (db/, srv/)
+        - SAPUI5 Frontend (app/orders-ui/)
+        - Tests & Type Safety (test/, cds-typer, ts-typecheck)
+        - BTP Security / Deployment (xs-security.json, mta.yaml)
+        - Agentic Workflows & CI (.github/)
+        - Cross-Stack (Multiple Layers)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: protected_files
+    attributes:
+      label: Protected Files Implicated?
+      description: Identify whether fixing this bug likely touches protected paths governed by CODEOWNERS.
+      options:
+        - "No"
+        - "Yes — db/ or docs/migrations/"
+        - "Yes — xs-security.json, mta.yaml, or .github/ (requires Platform/SecOps review)"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment (Branch / Commit SHA / Runtime)
+      description: Provide the branch, commit SHA, and local Node.js / CAP version.
+      placeholder: "e.g., main @ 57ce7a7 | Node.js 20 LTS | @sap/cds 9.9.4"
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro_steps
+    attributes:
+      label: Steps to Reproduce
+      description: List the exact steps or commands needed to reproduce the issue.
+      placeholder: |
+        1. Run `npm run cds-typer`
+        2. Run ...
+        3. Observe error at ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: Expected Behavior
+      description: Describe what should happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual_behavior
+    attributes:
+      label: Actual Behavior & Logs
+      description: Paste relevant error logs from `jest`, `ui5lint`, `tsc`, or a `gh aw audit` run ID.
+      render: text
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Pre-flight Checks
+      options:
+        - label: I confirmed no SAP BTP credentials, destinations, tokens, or secrets are included.
+          required: true
+        - label: I searched existing open issues to avoid duplicates.
+          required: true
+        - label: If touching `app/orders-ui/`, I checked `docs/migrations/ts-modernization-state.json`.
+          required: false

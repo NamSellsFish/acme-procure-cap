@@ -1,0 +1,100 @@
+name: Feature / Modernization Request
+description: Propose a new capability, TypeScript modernization step, or agentic workflow improvement.
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this structured task-contract form so human maintainers and `acme-procure-cap` agents share clear scope and success criteria.
+        **Security reminder:** Never include SAP BTP credentials, destinations, PATs, or tokens.
+
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Primary Layer
+      description: Which layer of the monorepo is primarily affected?
+      options:
+        - CAP Backend (db/, srv/)
+        - SAPUI5 Frontend (app/orders-ui/)
+        - Tests & Type Safety (test/, cds-typer, ts-typecheck)
+        - BTP Security / Deployment (xs-security.json, mta.yaml)
+        - Agentic Workflows & CI (.github/)
+        - Cross-Stack (Multiple Layers)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: execution_lane
+    attributes:
+      label: Recommended Execution Lane
+      description: How should this work be executed in the factory?
+      options:
+        - Standard Developer / Interactive Copilot PR
+        - Single-Layer Modernization Step (ts-modernization-state.json)
+        - Parallel Multi-Agent Delivery (Frozen CDS Contract + Worktrees)
+        - Agentic Ops / Governance Workflow (gh-aw)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: protected_files
+    attributes:
+      label: Protected Files Implicated?
+      description: Identify whether this change touches protected paths governed by CODEOWNERS.
+      options:
+        - "No"
+        - "Yes — db/ or docs/migrations/"
+        - "Yes — xs-security.json, mta.yaml, or .github/ (requires Platform/SecOps review)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem_statement
+    attributes:
+      label: Problem Statement & User Impact
+      description: What business problem does this solve, and who benefits?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: Proposed Solution & Allowed File Paths
+      description: Describe the design, any OData V4 / CDS contract impact, and explicit allowed (and out-of-scope) paths.
+      placeholder: |
+        Allowed paths:
+        - app/orders-ui/webapp/controller/ApprovalHistory.controller.ts
+        - docs/migrations/ts-modernization-state.json
+
+        Out of scope:
+        - xs-security.json, mta.yaml, .github/**
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria (Quantitative & Qualitative)
+      description: Define objective gates and review criteria aligned with intent.
+      placeholder: |
+        Quantitative:
+        - [ ] `npm run cds-typer` and `npm run ts-typecheck` pass with 0 errors
+        - [ ] `npm test` passes
+        - [ ] `npm run lint:ui5` reports 0 findings (if touching UI5)
+        - [ ] `i18n.properties` and `i18n_de.properties` keys stay paired (if touching UI text)
+
+        Qualitative:
+        - [ ] JSDoc comments preserved and `@restrict` least-privilege rules maintained
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: governance_checks
+    attributes:
+      label: Governance Checks
+      options:
+        - label: I confirmed no SAP BTP credentials, destinations, tokens, or secrets are included.
+          required: true
+        - label: I will write the PR description in my own words per `.github/pull_request_template.md`.
+          required: true

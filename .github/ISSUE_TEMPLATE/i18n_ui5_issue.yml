@@ -1,0 +1,49 @@
+name: Localization / UI5 i18n Issue
+description: Report missing, inaccurate, or out-of-sync English/German UI5 i18n strings.
+title: "[i18n]: "
+labels: ["i18n", "ui5", "needs-triage"]
+body:
+  - type: dropdown
+    id: locale
+    attributes:
+      label: Affected Locale
+      description: Which resource bundle is affected?
+      options:
+        - en (i18n.properties)
+        - de (i18n_de.properties)
+        - Both / Key parity mismatch
+    validations:
+      required: true
+
+  - type: input
+    id: view_or_key
+    attributes:
+      label: XML View / i18n Key
+      description: Specify the affected view, fragment, or exact i18n property key.
+      placeholder: "e.g., SupplierRiskCard.fragment.xml / supplierRiskLoadError"
+    validations:
+      required: true
+
+  - type: textarea
+    id: current_text
+    attributes:
+      label: Current Text or Missing Key
+      description: Paste the current string or note which bundle is missing the key.
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggested_fix
+    attributes:
+      label: Suggested Correction
+      description: Provide the updated text for each affected locale.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: parity_check
+    attributes:
+      label: Locale Parity Confirmation
+      options:
+        - label: I understand both `app/orders-ui/webapp/i18n/i18n.properties` and `app/orders-ui/webapp/i18n/i18n_de.properties` must stay synchronized.
+          required: true
