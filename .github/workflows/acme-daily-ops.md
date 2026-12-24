@@ -22,35 +22,33 @@ tools:
     toolsets: [repos, issues, pull_requests]
   cache-memory:
     key: acme-daily-ops-seen-items
-    ttl: 7d
+    retention-days: 7
 steps:
   - name: Fetch recent commits
     id: recent
     run: |
+      mkdir -p /tmp/gh-aw/agent
       COMMIT_LOG=$(git log --since="24 hours ago" --format="%h %s" | head -n 15)
-      echo "commit_log<<EOF" >> "$GITHUB_OUTPUT"
-      echo "${COMMIT_LOG:-NONE}" >> "$GITHUB_OUTPUT"
-      echo "EOF" >> "$GITHUB_OUTPUT"
+      printf '%s\n' "${COMMIT_LOG:-NONE}" > /tmp/gh-aw/agent/recent-commits.txt
 
   - name: Read TypeScript modernization checkpoint
     id: migration
     run: |
-      SUMMARY=$(node -e '
+      mkdir -p /tmp/gh-aw/agent
+      node -e '
         const fs = require("node:fs");
         const s = JSON.parse(fs.readFileSync("docs/migrations/ts-modernization-state.json", "utf8"));
         console.log(`wave=${s.waveId} step=${s.currentStep} completed=${s.completedModules.length} pending=${s.pendingModules.join(",") || "none"}`);
-      ')
-      echo "summary=$SUMMARY" >> "$GITHUB_OUTPUT"
+      ' > /tmp/gh-aw/agent/migration-state.txt
 
   - name: Fetch open pull requests
     id: open_prs
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     run: |
+      mkdir -p /tmp/gh-aw/agent
       PR_LIST=$(gh pr list --state open --limit 15 --json number,title,headRefName,updatedAt --jq '.[] | "#\(.number) [\(.headRefName)] \(.title) (updated \(.updatedAt))"')
-      echo "pr_list<<EOF" >> "$GITHUB_OUTPUT"
-      echo "${PR_LIST:-NONE}" >> "$GITHUB_OUTPUT"
-      echo "EOF" >> "$GITHUB_OUTPUT"
+      printf '%s\n' "${PR_LIST:-NONE}" > /tmp/gh-aw/agent/open-prs.txt
 safe-outputs:
   staged: true
   create-issue:
@@ -72,11 +70,10 @@ evals:
 You produce a concise daily status report for `acme-procure-cap` covering commits, open pull requests (including parallel `agent/cap-backend/*` and `agent/ui5-frontend/*` slices), open issues, and TypeScript modernization state.
 
 ## Deterministic Inputs
-- Recent commits (last 24h):
-  ${{ steps.recent.outputs.commit_log }}
-- TypeScript modernization state: `${{ steps.migration.outputs.summary }}`
-- Open pull requests:
-  ${{ steps.open_prs.outputs.pr_list }}
+Read these precomputed files prepared by the workflow's deterministic setup steps:
+- Recent commits (last 24h): `/tmp/gh-aw/agent/recent-commits.txt`
+- TypeScript modernization state: `/tmp/gh-aw/agent/migration-state.txt`
+- Open pull requests: `/tmp/gh-aw/agent/open-prs.txt`
 
 ## Task Steps
 1. Read your `acme-daily-ops-seen-items` cache-memory slot. If empty, initialize it as `[]`.
