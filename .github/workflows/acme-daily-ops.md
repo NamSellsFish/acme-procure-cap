@@ -8,6 +8,7 @@ permissions:
   issues: read
   pull-requests: read
 strict: true
+engine: agy
 timeout-minutes: 10
 max-ai-credits: 50
 max-daily-ai-credits: 150

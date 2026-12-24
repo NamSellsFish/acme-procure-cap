@@ -8,7 +8,7 @@ permissions:
   contents: read
   issues: read
 strict: true
-model-routing: false
+engine: agy
 timeout-minutes: 5
 max-ai-credits: 25
 max-daily-ai-credits: 100
