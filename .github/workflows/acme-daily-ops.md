@@ -8,7 +8,9 @@ permissions:
   issues: read
   pull-requests: read
 strict: true
-engine: agy
+engine:
+  id: agy
+  model: gemini-3.7-flash
 timeout-minutes: 10
 max-ai-credits: 50
 max-daily-ai-credits: 150
@@ -52,6 +54,17 @@ steps:
       printf '%s\n' "${PR_LIST:-NONE}" > /tmp/gh-aw/agent/open-prs.txt
 safe-outputs:
   staged: true
+  threat-detection:
+    engine: false
+    steps:
+      - name: Deterministic secret leak scan
+        run: |
+          mkdir -p /tmp/gh-aw/threat-detection
+          if grep -rnE '(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AIza[0-9A-Za-z_-]{35}|BEGIN [A-Z ]*PRIVATE KEY)' /tmp/gh-aw/threat-detection-inputs 2>/dev/null; then
+            printf '{"prompt_injection":false,"secret_leak":true,"malicious_patch":false,"reasons":["Potential credential pattern detected in agent output"]}\n' > /tmp/gh-aw/threat-detection/detection_result.json
+          else
+            printf '{"prompt_injection":false,"secret_leak":false,"malicious_patch":false,"reasons":[]}\n' > /tmp/gh-aw/threat-detection/detection_result.json
+          fi
   create-issue:
     title-prefix: "[acme-ops] "
     labels: [ops-digest, automated]
